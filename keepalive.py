@@ -1,14 +1,15 @@
 from flask import Flask
-from threding import Thread
+from threading import Thread
 
 app = Flask('')
+
 @app.route('/')
 def home():
-return "bot"
+    return "Bot działa!"
 
 def run():
-app.run(host="0.0.0.0", port=8080)
+    app.run(host='0.0.0.0', port=8080)
 
-def keep_alive():
-t= Thread)target=run)
-t.start()
+def keepalive():
+    t = Thread(target=run)
+    t.start()
